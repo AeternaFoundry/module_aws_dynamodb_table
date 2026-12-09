@@ -2,21 +2,21 @@ resource "aws_dynamodb_table" "dynamodb_tables" {
   for_each = var.dynamodb_tables
 
   name                        = each.value.name
-  tags                        = each.value.tags
-  table_class                 = each.value.table_class
-  stream_view_type            = each.value.stream_view_type
-  stream_enabled              = each.value.stream_enabled
-  restore_to_latest_time      = each.value.restore_to_latest_time
-  restore_source_table_arn    = each.value.restore_source_table_arn
-  restore_source_name         = each.value.restore_source_name
-  restore_date_time           = each.value.restore_date_time
-  restore_backup_arn          = each.value.restore_backup_arn
-  region                      = each.value.region
-  read_capacity               = each.value.read_capacity
-  range_key                   = each.value.range_key
-  hash_key                    = each.value.hash_key
-  deletion_protection_enabled = each.value.deletion_protection_enabled
   billing_mode                = each.value.billing_mode
+  deletion_protection_enabled = each.value.deletion_protection_enabled
+  hash_key                    = each.value.hash_key
+  range_key                   = each.value.range_key
+  read_capacity               = each.value.read_capacity
+  region                      = each.value.region
+  restore_backup_arn          = each.value.restore_backup_arn
+  restore_date_time           = each.value.restore_date_time
+  restore_source_name         = each.value.restore_source_name
+  restore_source_table_arn    = each.value.restore_source_table_arn
+  restore_to_latest_time      = each.value.restore_to_latest_time
+  stream_enabled              = each.value.stream_enabled
+  stream_view_type            = each.value.stream_view_type
+  table_class                 = each.value.table_class
+  tags                        = each.value.tags
   tags_all                    = each.value.tags_all
   write_capacity              = each.value.write_capacity
 
@@ -137,6 +137,15 @@ resource "aws_dynamodb_table" "dynamodb_tables" {
     content {
       enabled     = server_side_encryption.value.enabled
       kms_key_arn = server_side_encryption.value.kms_key_arn
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 

@@ -75,6 +75,10 @@ Optional:
     - server_side_encryption (block):
         - enabled (required)
         - kms_key_arn (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - ttl (block):
         - attribute_name (optional)
         - enabled (optional)
@@ -85,21 +89,21 @@ EOT
 
   type = map(object({
     name                        = string
-    tags                        = optional(map(string))
-    table_class                 = optional(string)
-    stream_view_type            = optional(string)
-    stream_enabled              = optional(bool)
-    restore_to_latest_time      = optional(bool)
-    restore_source_table_arn    = optional(string)
-    restore_source_name         = optional(string)
-    restore_date_time           = optional(string)
-    restore_backup_arn          = optional(string)
-    region                      = optional(string)
-    read_capacity               = optional(number)
-    range_key                   = optional(string)
-    hash_key                    = optional(string)
-    deletion_protection_enabled = optional(bool)
     billing_mode                = optional(string)
+    deletion_protection_enabled = optional(bool)
+    hash_key                    = optional(string)
+    range_key                   = optional(string)
+    read_capacity               = optional(number)
+    region                      = optional(string)
+    restore_backup_arn          = optional(string)
+    restore_date_time           = optional(string)
+    restore_source_name         = optional(string)
+    restore_source_table_arn    = optional(string)
+    restore_to_latest_time      = optional(bool)
+    stream_enabled              = optional(bool)
+    stream_view_type            = optional(string)
+    table_class                 = optional(string)
+    tags                        = optional(map(string))
     tags_all                    = optional(map(string))
     write_capacity              = optional(number)
     attribute = optional(list(object({
@@ -170,6 +174,11 @@ EOT
     server_side_encryption = optional(object({
       enabled     = bool
       kms_key_arn = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     ttl = optional(object({
       attribute_name = optional(string)
